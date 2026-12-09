@@ -8,7 +8,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Confere Link — Homograph attacks use look-alike letters to fool you</title>
-<meta name="description" content="A free kit from INEMA. In a homograph attack, a letter from another alphabet makes a fake address look like your store's or bank's. Confere Link shows the look-alike letter and the real address (xn--), and flags mixed alphabets. It runs on your computer without internet access.">
+<meta name="description" content="A free kit from INEMA. In a homograph attack, a letter from another alphabet makes a fake address look like your store's or bank's. Confere Link shows the look-alike letter and the domain you entered (xn--), and flags mixed alphabets. It runs on your computer without internet access.">
 <meta property="og:title" content="Confere Link — spot the fake letter before you click">
 <meta property="og:description" content="Homograph attacks use look-alike letters to fool you. Get the free kit at inema.club.">
 <meta property="og:image" content="https://inematds.github.io/confere-link/guia/assets/banner-en.jpg">
@@ -274,6 +274,16 @@
     .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
     .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
   }
+
+#verificar{scroll-margin-top:85px}
+#verificar .verificador-campo{display:flex;flex-wrap:wrap;align-items:stretch;gap:12px;margin:8px 0 12px}
+#verificar label{font-weight:600}
+#verificar input{flex:1 1 240px;min-width:0;width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--txt);font:inherit}
+#verificar input:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+#verificar .btn{cursor:pointer}
+#resultado-verificador{margin-top:16px;overflow-wrap:anywhere}
+#resultado-verificador:empty,#resultado-verificador strong:empty,#resultado-verificador p:empty{display:none}
+#resultado-verificador p{white-space:pre-wrap;margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -303,19 +313,19 @@
       <span class="marcao"><span class="nm">Confere Link</span> <span class="esp">Homograph attacks use look-alike letters to fool you</span></span><span class="vh">: </span>
       <span class="manchete"><span class="l">You see your bank's link.</span> <span class="l">One letter could be fake.</span> <span class="l"><em>Spot it before you click.</em></span></span>
     </h1>
-    <p class="lead">In a homograph attack, a scammer swaps a letter in a web address for a look-alike from another alphabet. The link looks like it belongs to your store or bank, but it takes you to someone else's site, which asks for your password and can take your money. Confere Link shows the look-alike letter and the real address, and flags mixed alphabets.</p>
+    <p class="lead">In a homograph attack, a scammer swaps a letter in a web address for a look-alike from another alphabet. The link looks like it belongs to your store or bank, but it takes you to someone else's site, which asks for your password and can take your money. Confere Link shows the look-alike letter and the domain you entered, and flags mixed alphabets.</p>
   </div>
   <figure class="f2"><img src="../assets/banner-en.jpg" alt="Confere Link helps you spot the fake letter before you click" width="1400" height="788"></figure>
   <div class="h-bot">
     <div class="cta">
-      <a class="btn" href="#comecar">See the prompt and get started
+      <a class="btn" href="#verificar">Check a link
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
       <a class="btn ghost" href="#video">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>Watch the videos</a>
     </div>
     <ul class="fatos">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A free, open-source kit. Just paste a prompt into your AI tool. No coding needed.</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>It runs offline on your computer. It never opens the link or sends the address anywhere.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Free to use. Paste an address to check it in your browser.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Your browser checks the address without opening the site or sending the address anywhere.</span></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>All 8 tests pass, including the 2017 apple.com case that used Russian letters.</span></li>
     </ul>
   </div>
@@ -324,16 +334,31 @@
 
 <main>
 
+<section id="verificar" aria-labelledby="titulo-verificador"><div class="wrap"><div class="col bloco">
+  <h2 id="titulo-verificador">Check a link</h2>
+  <p class="sub">Paste the address you received. Your browser checks it without opening the site or sending the address anywhere.</p>
+  <form id="form-verificador" hidden novalidate data-suspeito="Suspicious" data-atencao="Caution: domain contains international characters" data-comum="No signs of look-alike letters found" data-invalido="Paste a valid website address, such as example.com." data-dominio="Domain:" data-codigo="Encoded form:" data-parecidas="Look-alike letters:" data-mistura="One part of the domain mixes letters from different scripts.">
+    <label for="endereco-verificador">Website address</label>
+    <div class="verificador-campo">
+      <input id="endereco-verificador" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="8192" dir="ltr" aria-describedby="limite-verificador" placeholder="https://example.com">
+      <button type="submit" class="btn">Check</button>
+    </div>
+    <p class="mut" id="limite-verificador">The result covers look-alike letters and mixed scripts. Even if there is no alert, confirm the address with a trusted source.</p>
+    <div id="resultado-verificador" role="status" aria-atomic="true"><strong></strong><p dir="auto"></p></div>
+  </form>
+  <noscript><p class="mut">Enable JavaScript to check an address in your browser.</p></noscript>
+</div></div></section>
+
 <!-- ========== EM UMA FRASE ========== -->
 <section id="resumo"><div class="wrap"><div class="col">
   <p class="kicker">In one sentence</p>
   <p class="frase"><strong>Before you click a link someone sent you, you want to know whether it really belongs to the store or bank.</strong> This free kit gives you three things.</p>
   <ul class="tres-j">
-    <li><b>The checker</b> highlights the look-alike letter, shows the real address, and gives you a result.</li>
+    <li><b>The checker</b> highlights the look-alike letter, shows the domain you entered, and gives you a result.</li>
     <li><b>The checklist</b> gives you and your family three steps to avoid the scam.</li>
     <li><b>The same check for your system</b> lets your form reject a disguised address.</li>
   </ul>
-  <p class="mut">It runs offline on your computer and uses no paid services. It only reads the address as text.</p>
+  <p class="mut">Check addresses in your browser. The kit also works offline on your computer.</p>
 
   <h2 style="margin-top:44px">What is a homograph attack?</h2>
   <p class="sub">To a computer, each letter has a number. The regular 'a' (Latin alphabet) and the Russian "&#x430;" (Cyrillic alphabet) look the same, but they have different numbers. So an address with the Russian letter is a different address with a different owner, even if it looks identical.</p>
@@ -366,7 +391,7 @@
 
 <!-- ========== COMO FUNCIONA ========== -->
 <section id="passos"><div class="wrap">
-  <figure class="largo topo-sec"><img src="../assets/banner-grade-en.jpg" alt="A look-alike letter scam showing the fake letter, the real address, where the scam appears, and three steps to get started" loading="lazy" width="1400" height="788"></figure>
+  <figure class="largo topo-sec"><img src="../assets/banner-grade-en.jpg" alt="A look-alike letter scam showing the fake letter, the domain you entered, where the scam appears, and three steps to get started" loading="lazy" width="1400" height="788"></figure>
   <hr class="risco">
   <p class="kicker">How it works</p>
   <h2>How Confere Link checks an address in 3 steps</h2>
@@ -380,11 +405,11 @@
     <article class="passo">
       <header><span class="n">2</span><h3>It checks each letter's ID</h3></header>
       <div class="quem"><span class="tag prog">The program</span><p>It pulls out the domain name and checks which alphabet each letter comes from. It shows how the computer reads the address. For names with special characters, that form starts with <code>xn--</code>.</p></div>
-      <p class="porque"><span>Why</span>The letters may look familiar in the message. The <code>xn--</code> form helps reveal the swap.</p>
+      <p class="porque"><span>Why</span>The <code>xn--</code> form identifies a domain with international characters. It also appears in addresses with legitimate accents.</p>
     </article>
     <article class="passo">
       <header><span class="n">3</span><h3>You read one of three results</h3></header>
-      <div class="quem"><span class="tag prog">The program</span><p>It returns SUSPICIOUS, Warning, or OK. It highlights any look-alike letter and tells you which regular letter it resembles.</p></div>
+      <div class="quem"><span class="tag prog">The program</span><p>The checker in this guide shows the domain you entered and lists any look-alike letters it finds. Read the alert before deciding.</p></div>
       <div class="quem"><span class="tag">You</span><p>If you see SUSPICIOUS, skip the link and type the correct address yourself.</p></div>
       <p class="porque"><span>Why</span>You decide what to do with the evidence on your screen.</p>
     </article>
@@ -395,7 +420,7 @@
 <section id="respostas"><div class="wrap">
   <p class="kicker">The 3 results</p>
   <h2>What SUSPICIOUS, Warning, and OK mean</h2>
-  <p class="sub">Each animation checks a sample address letter by letter and shows the result the kit actually gives. These are examples. Avoid typing or visiting these addresses.</p>
+  <p class="sub">Each animation checks a sample address letter by letter and shows the result of the local Python kit. These are examples. Avoid typing or visiting these addresses.</p>
   <div class="jeitos-l">
 
     <article class="jeito-l">
@@ -411,7 +436,7 @@
         <p class="num">Result 1</p>
         <h3>SUSPICIOUS</h3>
         <p class="bom">A letter from another alphabet looks like a regular letter.</p>
-        <p>The first letter here is the Russian "&#x430;". The kit highlights it, tells you it looks like "a", and shows both the real address and the one it mimics. It also flags cases where the whole name uses another alphabet, like the 2017 apple.com case.</p>
+        <p>The first letter here is the Russian "&#x430;". The kit highlights it, tells you it looks like "a", and shows both the domain you entered and the one it mimics. It also flags cases where the whole name uses another alphabet, like the 2017 apple.com case.</p>
         <p class="analogia"><b>What to do</b> Skip the link. Type the correct address yourself or open a bookmark you've already saved.</p>
         <ul class="chips"><li>look-alike letter highlighted</li><li>which letter it looks like</li><li>the address it mimics</li></ul>
       </div>
@@ -520,8 +545,9 @@
 
 <!-- ========== ANTES DE INSTALAR ========== -->
 <section id="precisa"><div class="wrap">
-  <p class="kicker">Before you install</p>
+  <p class="kicker">Using the local kit</p>
   <h2>What you need and what the kit can handle</h2>
+  <p class="sub"><strong>Checking on a phone.</strong> Open <a href="#verificar">Check a link</a> in your phone’s browser.</p>
   <div class="duas">
     <div class="bloco">
       <h3>What you need</h3>
@@ -536,7 +562,6 @@
       <ul class="lista">
         <li><div><strong>Other link scams can pass.</strong><span>The kit checks for letters from other alphabets. Look-alikes made with regular letters pass this check.</span></div></li>
         <li><div><strong>OK only covers the letters.</strong><span>OK just means the kit found no letters from another alphabet.</span></div></li>
-        <li><div><strong>The checker runs on a computer.</strong><span>On your phone, use the 3 steps in the checklist.</span></div></li>
         <li><div><strong>The list of look-alike letters is limited.</strong><span>The kit still flags mixed alphabets even when it can't name the letter being copied.</span></div></li>
       </ul>
     </div>
@@ -562,7 +587,7 @@
   </div>
   <span class="vh" id="aviso" role="status" aria-live="polite"></span>
   <div class="cartoes3">
-    <div class="bloco"><h3>Just want to learn how the scam works?</h3><p class="mut">The animations for the 3 results and the <a href="https://github.com/inematds/confere-link/blob/main/CHECKLIST.md" target="_blank" rel="noopener">checklist</a> (in Portuguese) show how the scam works. To check an address, run the kit on your computer.</p></div>
+    <div class="bloco"><h3>Want to check a link without installing anything?</h3><p class="mut"><a href="#verificar">Use the checker in this guide.</a></p></div>
     <div class="bloco"><h3>Where can I download it?</h3><p class="mut">The program is a single small file you can run without an installer. It's in the <a href="https://github.com/inematds/confere-link" target="_blank" rel="noopener">github.com/inematds/confere-link</a> repository.</p></div>
     <div class="bloco"><h3>Looking for technical details?</h3><p class="mut">The commands, form check, and tests are in the <a href="https://github.com/inematds/confere-link/blob/main/README.en.md#technical-installation" target="_blank" rel="noopener">README</a>. To build it from scratch, see the <a href="https://github.com/inematds/confere-link/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a> (in Portuguese).</p></div>
   </div>
@@ -599,7 +624,7 @@
   <p class="kicker">FAQ</p>
   <h2>Questions before you get started</h2>
   <div class="faq">
-    <details><summary>Do I need to know how to code?</summary><p>No. Paste the prompt and give your AI tool permission to download the kit, run the tests, and check the addresses you paste.</p></details>
+    <details><summary>Do I need to know how to code?</summary><p>Open <a href="#verificar">Check a link</a> and paste the address. To download the local kit, follow the steps above.</p></details>
     <details><summary>Does it cost anything?</summary><p>The kit is free and open source. Checking links works offline and uses no paid services. If you use AI to run it, the AI works through your Claude or Codex subscription.</p></details>
     <details><summary>Does it open the link?</summary><p>No. It only reads the address as text, so you can check it without visiting the site.</p></details>
     <details><summary>Does it work with links from email, text messages, and WhatsApp?</summary><p>Yes. Copy the link address without opening it, then paste it into the checker. Look-alike letters can be hard to spot in those messages.</p></details>
@@ -612,7 +637,7 @@
 <section class="fecho"><div class="wrap">
   <h2>Have you ever received a link that looked real and turned out to be fake?</h2>
   <p>The Confere Link kit is available for free at <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>.</p>
-  <div class="cta"><a class="btn" href="#comecar">Go to the prompt</a></div>
+  <div class="cta"><a class="btn" href="#verificar">Check a link</a></div>
   <p class="tresv"><a href="https://github.com/inematds/confere-link/blob/main/CHECKLIST.md" target="_blank" rel="noopener">Checklist</a> (in Portuguese)<a href="https://github.com/inematds/confere-link/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Build from scratch (playbook)</a> (in Portuguese)<a href="https://github.com/inematds/confere-link" target="_blank" rel="noopener">The kit on GitHub</a></p>
 </div></section>
 
@@ -707,5 +732,6 @@ var T={temaClaro:'Light theme',temaEscuro:'Dark theme',copiado:'Copied',avisoCop
   kick();
 })();
 </script>
+<script src="../assets/verificador.js" defer></script>
 </body>
 </html>

@@ -12,11 +12,13 @@
 por outra de outro alfabeto, com o mesmo desenho (o "&#x430;" russo no lugar do "a"), e o link leva você ao site de outro dono.
 O Confere Link é um kit grátis para quem recebe link por mensagem, para quem orienta a família e para quem tem um sistema
 que recebe endereços: você cola o endereço e ele mostra a letra impostora, o endereço de verdade (a forma `xn--`) e avisa
-a mistura de alfabetos. Roda no seu computador, sem internet e sem API; precisa só do Python 3.8 ou mais novo.
+a mistura de alfabetos. O kit roda no seu computador, sem internet e sem API; precisa só do Python 3.8 ou mais novo.
 
 ## 📖 Guia de uso
 
 Guia completo (landing + passo a passo, sem nada técnico): **https://inematds.github.io/confere-link/guia/**
+
+[Conferir um link no guia](https://inematds.github.io/confere-link/guia/#verificar). Cole o endereço para procurar sinais de homógrafo. A análise ocorre no navegador, sem abrir nem enviar o endereço.
 
 - Checklist para leigo (3 passos + como ler o resultado): [CHECKLIST.md](CHECKLIST.md)
 - Construir do zero: [PLAYBOOK.md](PLAYBOOK.md)

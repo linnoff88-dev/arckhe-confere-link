@@ -12,11 +12,13 @@
 with a letter from another alphabet that looks the same (the Russian "&#x430;" in place of "a"). The link takes you to a site someone else owns.
 Confere Link is a free kit for anyone who gets links in messages, helps family members stay safe, or runs a system that accepts web addresses.
 Paste the address and the kit shows you the fake letter and the actual address (the `xn--` form). It also warns you when alphabets are mixed.
-It runs on your computer without internet access or an API. All you need is Python 3.8 or later.
+The kit runs on your computer without internet access or an API. All you need is Python 3.8 or later.
 
 ## 📖 User guide
 
 Full guide (landing page and step-by-step instructions in plain language): **https://inematds.github.io/confere-link/guia/en/**
+
+[Check a link in the guide](https://inematds.github.io/confere-link/guia/en/#verificar). Paste an address to check for signs of a homograph. The browser checks it without opening or transmitting the address.
 
 - Beginner’s checklist (3 steps and how to read the result): [CHECKLIST.md](CHECKLIST.md) (in Portuguese)
 - Build it from scratch: [PLAYBOOK.md](PLAYBOOK.md) (in Portuguese)

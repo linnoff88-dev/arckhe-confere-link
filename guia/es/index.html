@@ -8,7 +8,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Confere Link — Ataque homográfico: la estafa de las letras que te engañan</title>
-<meta name="description" content="Kit gratis de INEMA. En un ataque homográfico, una letra de otro alfabeto imita una del sitio de tu tienda o banco. Confere Link te muestra la letra falsa y la dirección real (xn--) y te avisa si hay una mezcla de alfabetos. Funciona en tu computadora, sin internet.">
+<meta name="description" content="Kit gratis de INEMA. En un ataque homográfico, una letra de otro alfabeto imita una del sitio de tu tienda o banco. Confere Link te muestra la letra falsa y el dominio que pegaste (xn--) y te avisa si hay una mezcla de alfabetos. Funciona en tu computadora, sin internet.">
 <meta property="og:title" content="Confere Link — detecta la letra falsa antes de hacer clic">
 <meta property="og:description" content="Ataque homográfico: la estafa de las letras que te engañan. Kit gratis en inema.club, directamente en internet.">
 <meta property="og:image" content="https://inematds.github.io/confere-link/guia/assets/banner-es.jpg">
@@ -274,6 +274,16 @@
     .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
     .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
   }
+
+#verificar{scroll-margin-top:85px}
+#verificar .verificador-campo{display:flex;flex-wrap:wrap;align-items:stretch;gap:12px;margin:8px 0 12px}
+#verificar label{font-weight:600}
+#verificar input{flex:1 1 240px;min-width:0;width:100%;box-sizing:border-box;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--txt);font:inherit}
+#verificar input:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+#verificar .btn{cursor:pointer}
+#resultado-verificador{margin-top:16px;overflow-wrap:anywhere}
+#resultado-verificador:empty,#resultado-verificador strong:empty,#resultado-verificador p:empty{display:none}
+#resultado-verificador p{white-space:pre-wrap;margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -303,19 +313,19 @@
       <span class="marcao"><span class="nm">Confere Link</span> <span class="esp">Ataque homográfico: la estafa de las letras que te engañan</span></span><span class="vh">: </span>
       <span class="manchete"><span class="l">Ves el enlace de tu banco.</span> <span class="l">Una letra puede ser falsa.</span> <span class="l"><em>Mira cuál antes del clic.</em></span></span>
     </h1>
-    <p class="lead">En un ataque homográfico, el estafador cambia una letra de la dirección por otra de otro alfabeto que se ve igual. El enlace de la tienda o del banco te lleva al sitio de otra persona, que te pide la contraseña y puede quedarse con tu dinero. Confere Link te muestra la letra falsa y la dirección real, y te avisa si hay una mezcla de alfabetos.</p>
+    <p class="lead">En un ataque homográfico, el estafador cambia una letra de la dirección por otra de otro alfabeto que se ve igual. El enlace de la tienda o del banco te lleva al sitio de otra persona, que te pide la contraseña y puede quedarse con tu dinero. Confere Link te muestra la letra falsa y el dominio que pegaste, y te avisa si hay una mezcla de alfabetos.</p>
   </div>
   <figure class="f2"><img src="../assets/banner-es.jpg" alt="Confere Link: detecta la letra falsa antes de hacer clic" width="1400" height="788"></figure>
   <div class="h-bot">
     <div class="cta">
-      <a class="btn" href="#comecar">Ver la solicitud y empezar
+      <a class="btn" href="#verificar">Comprobar un enlace
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
       <a class="btn ghost" href="#video">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>Ver los videos</a>
     </div>
     <ul class="fatos">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Kit gratis y abierto. Solo tienes que pegar una solicitud en tu IA. No necesitas saber programar.</span></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Funciona en tu computadora, sin internet. No abre el enlace ni le envía la dirección a nadie.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Gratis. Pega una dirección para comprobarla en tu navegador.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Tu navegador comprueba la dirección sin abrir el sitio ni enviar la dirección.</span></li>
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Superó 8 de 8 pruebas, entre ellas la del caso apple.com con letras rusas de 2017.</span></li>
     </ul>
   </div>
@@ -324,16 +334,31 @@
 
 <main>
 
+<section id="verificar" aria-labelledby="titulo-verificador"><div class="wrap"><div class="col bloco">
+  <h2 id="titulo-verificador">Comprobar un enlace</h2>
+  <p class="sub">Pega la dirección que recibiste. Tu navegador la comprueba sin abrir el sitio ni enviar la dirección.</p>
+  <form id="form-verificador" hidden novalidate data-suspeito="Sospechoso" data-atencao="Atención: el dominio contiene caracteres internacionales" data-comum="No se encontraron indicios de letras parecidas" data-invalido="Pega una dirección web válida, como ejemplo.com." data-dominio="Dominio:" data-codigo="Forma codificada:" data-parecidas="Letras parecidas:" data-mistura="Una parte del dominio mezcla letras de alfabetos distintos.">
+    <label for="endereco-verificador">Dirección del sitio</label>
+    <div class="verificador-campo">
+      <input id="endereco-verificador" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="8192" dir="ltr" aria-describedby="limite-verificador" placeholder="https://example.com">
+      <button type="submit" class="btn">Comprobar</button>
+    </div>
+    <p class="mut" id="limite-verificador">El resultado indica si hay letras parecidas o una mezcla de alfabetos. Aunque no haya ninguna alerta, confirma la dirección con una fuente de confianza.</p>
+    <div id="resultado-verificador" role="status" aria-atomic="true"><strong></strong><p dir="auto"></p></div>
+  </form>
+  <noscript><p class="mut">Activa JavaScript para comprobar una dirección en el navegador.</p></noscript>
+</div></div></section>
+
 <!-- ========== EM UMA FRASE ========== -->
 <section id="resumo"><div class="wrap"><div class="col">
   <p class="kicker">En una frase</p>
   <p class="frase"><strong>Antes de hacer clic, quieres saber si la dirección que recibiste por mensaje es realmente la de la tienda o del banco.</strong> Este kit gratis incluye tres cosas:</p>
   <ul class="tres-j">
-    <li><b>el verificador</b>: pegas la dirección y te muestra la letra falsa, la dirección real y la alerta;</li>
+    <li><b>el verificador</b>: pegas la dirección y te muestra la letra falsa, el dominio que pegaste y la alerta;</li>
     <li><b>la lista de verificación</b>: tres pasos para que tú y tu familia eviten la estafa;</li>
     <li><b>la misma verificación para tu sistema</b>: el formulario de registro rechaza la dirección disfrazada.</li>
   </ul>
-  <p class="mut">Funciona en tu computadora, sin internet ni servicios de pago. Lee el texto de la dirección sin abrir el sitio.</p>
+  <p class="mut">Comprueba direcciones en el navegador. El kit también funciona sin conexión en tu computadora.</p>
 
   <h2 style="margin-top:44px">Qué es un ataque homográfico</h2>
   <p class="sub">Para la computadora, cada letra tiene un número. La 'a' normal (alfabeto latino) y la "&#x430;" del alfabeto ruso (el cirílico) se ven iguales, pero tienen números distintos. Por eso, la dirección con la letra rusa es otra y tiene otro dueño, aunque se vea idéntica.</p>
@@ -366,7 +391,7 @@
 
 <!-- ========== COMO FUNCIONA ========== -->
 <section id="passos"><div class="wrap">
-  <figure class="largo topo-sec"><img src="../assets/banner-grade-es.jpg" alt="La estafa de las letras que se ven iguales, la letra falsa resaltada, la dirección real, por dónde llega la estafa, los 3 pasos y cómo empezar" loading="lazy" width="1400" height="788"></figure>
+  <figure class="largo topo-sec"><img src="../assets/banner-grade-es.jpg" alt="La estafa de las letras que se ven iguales, la letra falsa resaltada, el dominio que pegaste, por dónde llega la estafa, los 3 pasos y cómo empezar" loading="lazy" width="1400" height="788"></figure>
   <hr class="risco">
   <p class="kicker">Cómo funciona</p>
   <h2>Cómo verifica Confere Link en 3 pasos</h2>
@@ -380,11 +405,11 @@
     <article class="passo">
       <header><span class="n">2</span><h3>El programa le pide el documento a cada letra</h3></header>
       <div class="quem"><span class="tag prog">El programa</span><p>Separa el nombre del sitio, identifica el alfabeto de cada letra y escribe la dirección tal como la ve la computadora. Para los nombres con letras especiales, usa la forma que empieza con <code>xn--</code>.</p></div>
-      <p class="porque"><span>Por qué</span>En el mensaje, la dirección se ve normal. La forma <code>xn--</code> delata el cambio.</p>
+      <p class="porque"><span>Por qué</span>La forma <code>xn--</code> identifica un dominio con caracteres internacionales. También aparece en direcciones con acentos legítimos.</p>
     </article>
     <article class="passo">
       <header><span class="n">3</span><h3>Lees una de tres respuestas</h3></header>
-      <div class="quem"><span class="tag prog">El programa</span><p>Responde SOSPECHOSO, Atención u OK. Si encuentra una letra falsa, la resalta y te dice a qué letra común se parece.</p></div>
+      <div class="quem"><span class="tag prog">El programa</span><p>El verificador de esta guía muestra el dominio que pegaste y enumera las letras parecidas que encuentra. Lee la alerta antes de decidir.</p></div>
       <div class="quem"><span class="tag">Tú</span><p>Si aparece SOSPECHOSO, evita ese enlace. Escribe tú mismo la dirección correcta.</p></div>
       <p class="porque"><span>Por qué</span>Tú decides con la evidencia en pantalla.</p>
     </article>
@@ -395,7 +420,7 @@
 <section id="respostas"><div class="wrap">
   <p class="kicker">Las 3 respuestas</p>
   <h2>Qué significan SOSPECHOSO, Atención y OK</h2>
-  <p class="sub">Cada animación muestra cómo se verifica una dirección de ejemplo, letra por letra, con la respuesta que da el kit. Evita escribir o visitar estas direcciones de ejemplo.</p>
+  <p class="sub">Cada animación muestra cómo se verifica una dirección de ejemplo, letra por letra, con el resultado del kit local en Python. Evita escribir o visitar estas direcciones de ejemplo.</p>
   <div class="jeitos-l">
 
     <article class="jeito-l">
@@ -411,7 +436,7 @@
         <p class="num">Respuesta 1</p>
         <h3>SOSPECHOSO</h3>
         <p class="bom">Una letra de otro alfabeto imita a una letra común.</p>
-        <p>Aquí la primera letra es la "&#x430;" rusa. El kit la resalta, te dice que se parece a la "a" y te muestra la dirección real y la que está imitando. También te avisa cuando el nombre entero está en otro alfabeto, como en el caso apple.com de 2017.</p>
+        <p>Aquí la primera letra es la "&#x430;" rusa. El kit la resalta, te dice que se parece a la "a" y te muestra el dominio que pegaste y la que está imitando. También te avisa cuando el nombre entero está en otro alfabeto, como en el caso apple.com de 2017.</p>
         <p class="analogia"><b>Qué hacer:</b> evita ese enlace. Escribe tú mismo la dirección o abre el sitio desde un favorito que ya hayas guardado.</p>
         <ul class="chips"><li>letra falsa resaltada</li><li>a qué letra se parece</li><li>dirección imitada</li></ul>
       </div>
@@ -520,8 +545,9 @@
 
 <!-- ========== ANTES DE INSTALAR ========== -->
 <section id="precisa"><div class="wrap">
-  <p class="kicker">Antes de instalar</p>
+  <p class="kicker">Para usar el kit local</p>
   <h2>Qué necesitas y hasta dónde llega el kit</h2>
+  <p class="sub"><strong>Comprobar desde el celular.</strong> Abre <a href="#verificar">Comprobar un enlace</a> en el navegador de tu celular.</p>
   <div class="duas">
     <div class="bloco">
       <h3>Necesitas</h3>
@@ -536,7 +562,6 @@
       <ul class="lista">
         <li><div><strong>Detecta un tipo de estafa con enlaces.</strong><span>Busca letras de otro alfabeto. Las imitaciones con letras comunes pasan la revisión.</span></div></li>
         <li><div><strong>La revisión se limita a las letras.</strong><span>OK significa que no encontró letras de otro alfabeto.</span></div></li>
-        <li><div><strong>Funciona en la computadora.</strong><span>En el celular, sigue los 3 pasos de la lista de verificación.</span></div></li>
         <li><div><strong>Reconoce un conjunto limitado de letras parecidas.</strong><span>Te avisa cuando hay una mezcla de alfabetos, aunque la letra no esté en la lista.</span></div></li>
       </ul>
     </div>
@@ -562,7 +587,7 @@
   </div>
   <span class="vh" id="aviso" role="status" aria-live="polite"></span>
   <div class="cartoes3">
-    <div class="bloco"><h3>¿Solo quieres entenderlo sin instalar nada?</h3><p class="mut">Las animaciones de las 3 respuestas y la <a href="https://github.com/inematds/confere-link/blob/main/CHECKLIST.md" target="_blank" rel="noopener">lista de verificación</a> (en portugués) te muestran cómo funciona la estafa. El kit verifica las direcciones en tu computadora. No hay una versión en línea donde puedas pegarlas.</p></div>
+    <div class="bloco"><h3>¿Quieres comprobar un enlace sin instalar nada?</h3><p class="mut"><a href="#verificar">Usa el verificador de esta guía.</a></p></div>
     <div class="bloco"><h3>¿Dónde lo descargo?</h3><p class="mut">El programa es pequeño y viene en un solo archivo. Puedes descargarlo sin instalador desde el repositorio <a href="https://github.com/inematds/confere-link" target="_blank" rel="noopener">github.com/inematds/confere-link</a>.</p></div>
     <div class="bloco"><h3>¿Buscas los detalles técnicos?</h3><p class="mut">Los comandos, la verificación en el formulario de registro y las pruebas están en el <a href="https://github.com/inematds/confere-link/blob/main/README.es.md#instalaci%C3%B3n-t%C3%A9cnica" target="_blank" rel="noopener">README</a>. Para crear el kit desde cero, consulta la <a href="https://github.com/inematds/confere-link/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">guía paso a paso</a> (en portugués).</p></div>
   </div>
@@ -599,7 +624,7 @@
   <p class="kicker">Preguntas</p>
   <h2>Preguntas antes de empezar</h2>
   <div class="faq">
-    <details><summary>¿Necesito saber programar?</summary><p>No. Pega la solicitud y da tu permiso. Tu IA descarga el kit, ejecuta las pruebas y verifica las direcciones que pegues.</p></details>
+    <details><summary>¿Necesito saber programar?</summary><p>Abre <a href="#verificar">Comprobar un enlace</a> y pega la dirección. Para descargar el kit local, sigue los pasos anteriores.</p></details>
     <details><summary>¿Cuesta algo?</summary><p>El kit es gratis y abierto. Puedes verificar direcciones sin internet ni servicios de pago. Si usas la IA para ejecutar el kit, funciona con tu suscripción a Claude o Codex.</p></details>
     <details><summary>¿Abre el enlace?</summary><p>No. Solo lee el texto de la dirección. Así puedes verificar el enlace sin visitar el sitio.</p></details>
     <details><summary>¿Sirve para enlaces de correo, SMS y WhatsApp?</summary><p>Sí. Copia la dirección del enlace sin abrirlo y pégala en el verificador. Es justo en esos mensajes donde aparecen estafas con enlaces que parecen normales.</p></details>
@@ -612,7 +637,7 @@
 <section class="fecho"><div class="wrap">
   <h2>¿Alguna vez recibiste un enlace que parecía auténtico y resultó ser falso?</h2>
   <p>El kit Confere Link está gratis en <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>, directamente en internet.</p>
-  <div class="cta"><a class="btn" href="#comecar">Ir a la solicitud</a></div>
+  <div class="cta"><a class="btn" href="#verificar">Comprobar un enlace</a></div>
   <p class="tresv"><a href="https://github.com/inematds/confere-link/blob/main/CHECKLIST.md" target="_blank" rel="noopener">Lista de verificación</a> (en portugués)<a href="https://github.com/inematds/confere-link/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Guía para crearlo desde cero</a> (en portugués)<a href="https://github.com/inematds/confere-link" target="_blank" rel="noopener">El kit en GitHub</a></p>
 </div></section>
 
@@ -707,5 +732,6 @@ var T={temaClaro:'Tema claro',temaEscuro:'Tema oscuro',copiado:'Copiado',avisoCo
   kick();
 })();
 </script>
+<script src="../assets/verificador.js" defer></script>
 </body>
 </html>
