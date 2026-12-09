@@ -337,7 +337,7 @@
 <section id="verificar" aria-labelledby="titulo-verificador"><div class="wrap"><div class="col bloco">
   <h2 id="titulo-verificador">Conferir um link</h2>
   <p class="sub">Cole o endereço que você recebeu. A análise roda no seu navegador, sem abrir o site nem enviar o endereço.</p>
-  <form id="form-verificador" hidden novalidate data-suspeito="Suspeito" data-atencao="Atenção: domínio com caracteres internacionais" data-comum="Nenhum sinal de letras disfarçadas encontrado" data-invalido="Cole um endereço de site válido, como exemplo.com." data-dominio="Domínio:" data-codigo="Forma codificada:" data-parecidas="Letras parecidas:" data-mistura="Há letras de alfabetos diferentes na mesma parte do domínio.">
+  <form id="form-verificador" hidden novalidate data-suspeito="Suspeito" data-atencao="Atenção: domínio com caracteres internacionais" data-comum="Nenhum sinal de letras disfarçadas encontrado" data-invalido="Cole um endereço de site válido, como exemplo.com." data-dominio="Domínio:" data-codigo="Forma codificada:" data-posicao="Posição" data-equivale="se parece com" data-parecidas="Letras parecidas:" data-mistura="Há letras de alfabetos diferentes na mesma parte do domínio.">
     <label for="endereco-verificador">Endereço do site</label>
     <div class="verificador-campo">
       <input id="endereco-verificador" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="8192" dir="ltr" aria-describedby="limite-verificador" placeholder="https://example.com">
@@ -527,7 +527,7 @@
       <h3>O que ele pega</h3>
       <ul class="lista sim">
         <li><div><strong>Letra de outro alfabeto imitando uma comum</strong><span>as mais usadas do alfabeto russo e do grego.</span></div></li>
-        <li><div><strong>Mistura de alfabetos no mesmo nome</strong><span>ele avisa sempre, mesmo com letra fora da lista.</span></div></li>
+        <li><div><strong>Mistura de alfabetos no mesmo nome</strong><span>o guia sinaliza misturas entre os alfabetos que reconhece.</span></div></li>
         <li><div><strong>O endereço já escrito na forma xn--</strong><span>ele desfaz e mostra como a pessoa veria.</span></div></li>
       </ul>
     </div>
@@ -562,7 +562,7 @@
       <ul class="lista">
         <li><div><strong>Pegar todo golpe de link.</strong><span>Ele confere letra de outro alfabeto. Imitação com letras comuns passa.</span></div></li>
         <li><div><strong>Dizer que um site é seguro.</strong><span>OK quer dizer só "sem letra de outro alfabeto".</span></div></li>
-        <li><div><strong>Acertar sempre o "parece com".</strong><span>A lista de letras parecidas é curta. A mistura de alfabetos ele avisa mesmo assim.</span></div></li>
+        <li><div><strong>Acertar sempre o "parece com".</strong><span>A lista de letras parecidas é curta. A checagem cobre alguns alfabetos e letras parecidas.</span></div></li>
       </ul>
     </div>
   </div>

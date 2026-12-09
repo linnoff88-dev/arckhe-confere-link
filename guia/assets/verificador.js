@@ -2,7 +2,15 @@
   "use strict";
 
   // Mesma tabela de letras parecidas do kit Python.
-  const parecidas = new Set("аеорсухіјѕһӏԁԛԝʏАВЕКМНОРСТХαοντικρυΑΒΕΖΗΙΚΜΝΟΡΤΧΥ");
+  const parecidas = {
+    "а": "a", "е": "e", "о": "o", "р": "p", "с": "c", "у": "y", "х": "x", "і": "i",
+    "ј": "j", "ѕ": "s", "һ": "h", "ӏ": "l", "ԁ": "d", "ԛ": "q", "ԝ": "w", "ʏ": "y",
+    "А": "A", "В": "B", "Е": "E", "К": "K", "М": "M", "Н": "H", "О": "O", "Р": "P",
+    "С": "C", "Т": "T", "Х": "X", "α": "a", "ο": "o", "ν": "v", "τ": "t", "ι": "i",
+    "κ": "k", "ρ": "p", "υ": "u", "Α": "A", "Β": "B", "Ε": "E", "Ζ": "Z", "Η": "H",
+    "Ι": "I", "Κ": "K", "Μ": "M", "Ν": "N", "Ο": "O", "Ρ": "P", "Τ": "T", "Χ": "X",
+    "Υ": "Y",
+  };
   const alfabetos = [
     /\p{Script=Latin}/u, /\p{Script=Cyrillic}/u, /\p{Script=Greek}/u,
     /\p{Script=Arabic}/u, /\p{Script=Hebrew}/u, /\p{Script=Devanagari}/u,
@@ -64,7 +72,10 @@
       throw new Error("Domínio inválido");
     }
     const legiveis = rotulos.map(decodificar);
-    const parecidasNoDominio = [...new Set([...legiveis.join(".")].filter(letra => parecidas.has(letra)))];
+    const dominio = legiveis.join(".");
+    const parecidasNoDominio = Array.from(dominio, (letra, indice) => ({
+      letra, posicao: indice + 1, equivalente: parecidas[letra],
+    })).filter(item => item.equivalente);
     const misturado = legiveis.some(rotulo => {
       const scripts = [...rotulo].filter(letra => /\p{L}/u.test(letra))
         .map(letra => alfabetos.findIndex(alfabeto => alfabeto.test(letra)));
@@ -72,7 +83,7 @@
     });
     return {
       codigo,
-      dominio: legiveis.join("."),
+      dominio,
       parecidas: parecidasNoDominio,
       misturado,
       estado: misturado || parecidasNoDominio.length ? "suspeito" :
@@ -95,11 +106,12 @@
       const campos = [form.dataset.dominio + " " + retorno.dominio];
       if (retorno.codigo !== retorno.dominio) campos.push(form.dataset.codigo + " " + retorno.codigo);
       if (retorno.parecidas.length) {
-        const letras = retorno.parecidas.map(letra => {
+        const letras = retorno.parecidas.map(({letra, posicao, equivalente}) => {
           const codigo = letra.codePointAt(0).toString(16).toUpperCase().padStart(4, "0");
-          return letra + " (U+" + codigo + ")";
+          return form.dataset.posicao + " " + posicao + " — " + letra + " (U+" + codigo + ") " +
+            form.dataset.equivale + " “" + equivalente + "”";
         });
-        campos.push(form.dataset.parecidas + " " + letras.join(", "));
+        campos.push(form.dataset.parecidas + "\n" + letras.join("\n"));
       }
       if (retorno.misturado) campos.push(form.dataset.mistura);
       detalhe.textContent = campos.join("\n");

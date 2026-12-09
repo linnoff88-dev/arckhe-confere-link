@@ -337,7 +337,7 @@
 <section id="verificar" aria-labelledby="titulo-verificador"><div class="wrap"><div class="col bloco">
   <h2 id="titulo-verificador">Comprobar un enlace</h2>
   <p class="sub">Pega la dirección que recibiste. Tu navegador la comprueba sin abrir el sitio ni enviar la dirección.</p>
-  <form id="form-verificador" hidden novalidate data-suspeito="Sospechoso" data-atencao="Atención: el dominio contiene caracteres internacionales" data-comum="No se encontraron indicios de letras parecidas" data-invalido="Pega una dirección web válida, como ejemplo.com." data-dominio="Dominio:" data-codigo="Forma codificada:" data-parecidas="Letras parecidas:" data-mistura="Una parte del dominio mezcla letras de alfabetos distintos.">
+  <form id="form-verificador" hidden novalidate data-suspeito="Sospechoso" data-atencao="Atención: el dominio contiene caracteres internacionales" data-comum="No se encontraron indicios de letras parecidas" data-invalido="Pega una dirección web válida, como ejemplo.com." data-dominio="Dominio:" data-codigo="Forma codificada:" data-posicao="Posición" data-equivale="se parece a" data-parecidas="Letras parecidas:" data-mistura="Una parte del dominio mezcla letras de alfabetos distintos.">
     <label for="endereco-verificador">Dirección del sitio</label>
     <div class="verificador-campo">
       <input id="endereco-verificador" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="8192" dir="ltr" aria-describedby="limite-verificador" placeholder="https://example.com">
@@ -527,7 +527,7 @@
       <h3>Qué detecta</h3>
       <ul class="lista sim">
         <li><div><strong>Letras de otro alfabeto que imitan letras comunes</strong><span>Detecta las más usadas de los alfabetos ruso y griego.</span></div></li>
-        <li><div><strong>Mezcla de alfabetos en un mismo nombre</strong><span>Siempre te avisa, incluso si la letra no está en la lista.</span></div></li>
+        <li><div><strong>Mezcla de alfabetos en un mismo nombre</strong><span>La guía señala las mezclas entre los alfabetos que reconoce.</span></div></li>
         <li><div><strong>Una dirección ya escrita en la forma xn--</strong><span>La convierte y te muestra cómo se vería al leerla.</span></div></li>
       </ul>
     </div>

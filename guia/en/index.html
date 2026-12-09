@@ -337,7 +337,7 @@
 <section id="verificar" aria-labelledby="titulo-verificador"><div class="wrap"><div class="col bloco">
   <h2 id="titulo-verificador">Check a link</h2>
   <p class="sub">Paste the address you received. Your browser checks it without opening the site or sending the address anywhere.</p>
-  <form id="form-verificador" hidden novalidate data-suspeito="Suspicious" data-atencao="Caution: domain contains international characters" data-comum="No signs of look-alike letters found" data-invalido="Paste a valid website address, such as example.com." data-dominio="Domain:" data-codigo="Encoded form:" data-parecidas="Look-alike letters:" data-mistura="One part of the domain mixes letters from different scripts.">
+  <form id="form-verificador" hidden novalidate data-suspeito="Suspicious" data-atencao="Caution: domain contains international characters" data-comum="No signs of look-alike letters found" data-invalido="Paste a valid website address, such as example.com." data-dominio="Domain:" data-codigo="Encoded form:" data-posicao="Position" data-equivale="looks like" data-parecidas="Look-alike letters:" data-mistura="One part of the domain mixes letters from different scripts.">
     <label for="endereco-verificador">Website address</label>
     <div class="verificador-campo">
       <input id="endereco-verificador" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="8192" dir="ltr" aria-describedby="limite-verificador" placeholder="https://example.com">
@@ -527,7 +527,7 @@
       <h3>What it catches</h3>
       <ul class="lista sim">
         <li><div><strong>Letters from another alphabet that look like regular letters</strong><span>the most common look-alikes from Russian and Greek.</span></div></li>
-        <li><div><strong>Mixed alphabets in one name</strong><span>it always flags this, even if a letter is outside its list.</span></div></li>
+        <li><div><strong>Mixed alphabets in one name</strong><span>the guide flags mixtures among the scripts it recognizes.</span></div></li>
         <li><div><strong>Addresses already in xn-- form</strong><span>it decodes the address and shows how it would look to you.</span></div></li>
       </ul>
     </div>
