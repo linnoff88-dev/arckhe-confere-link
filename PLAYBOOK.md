@@ -1,6 +1,6 @@
 # PLAYBOOK — Confere Link, da pasta vazia ao verificador com testes
 
-Guia (o que é e por que importa): https://inematds.github.io/confere-link/guia/ · Kit pronto: https://github.com/inematds/confere-link
+Guia (o que é e por que importa): https://linnoff88-dev.github.io/arckhe-confere-link/guia/ · Kit pronto: https://github.com/linnoff88-dev/arckhe-confere-link
 
 ## 1. O que você vai construir
 
@@ -37,7 +37,7 @@ Quem faz: 🧠 você · ⚙️ script · 🤖 Claude Code/Codex.
 ### Passo 1 — Criar a pasta (🧠)
 
 ```bash
-mkdir -p ~/projetos/confere-link/tests && cd ~/projetos/confere-link
+mkdir -p ~/projetos/arckhe-confere-link/tests && cd ~/projetos/confere-link
 ```
 
 Conferência: `pwd` → termina em `confere-link`.
@@ -53,7 +53,7 @@ Crie confere_link.py em Python 3.8+, só biblioteca padrão, sem internet. Ele r
 Ou copie o arquivo pronto do kit:
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/inematds/confere-link/main/confere_link.py
+curl -fsSLO https://raw.githubusercontent.com/linnoff88-dev/arckhe-confere-link/main/confere_link.py
 ```
 
 O trecho que decide (de `confere_link.py` no repo):
@@ -97,7 +97,7 @@ class T(unittest.TestCase):
         r = conferir("https://açaí.com.br")
         self.assertFalse(r["suspeito"]); self.assertTrue(r["tem_xn"])
     def test_sem_esquema_e_porta(self):
-        self.assertFalse(conferir("www.inema.club:443/x")["suspeito"])
+        self.assertFalse(conferir("https://linnoff88-dev.github.io/arckhe-confere-link/arckhe-confere-link:443/x")["suspeito"])
     def test_vazio(self):
         self.assertEqual(main([""]), 2)
     def test_saida(self):
@@ -107,7 +107,7 @@ if __name__ == "__main__":
     unittest.main()
 ```
 
-Ou: `curl -fsSL -o tests/test_confere_link.py https://raw.githubusercontent.com/inematds/confere-link/main/tests/test_confere_link.py`
+Ou: `curl -fsSL -o tests/test_confere_link.py https://raw.githubusercontent.com/linnoff88-dev/arckhe-confere-link/main/tests/test_confere_link.py`
 
 Conferência: `python3 -m unittest discover tests` → `Ran 8 tests` e `OK` (com pytest: `8 passed`).
 

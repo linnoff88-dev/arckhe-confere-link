@@ -21,7 +21,7 @@ class T(unittest.TestCase):
         r = conferir("https://açaí.com.br")
         self.assertFalse(r["suspeito"]); self.assertTrue(r["tem_xn"])
     def test_sem_esquema_e_porta(self):
-        self.assertFalse(conferir("www.inema.club:443/x")["suspeito"])
+        self.assertFalse(conferir("https://linnoff88-dev.github.io/arckhe-confere-link/arckhe-confere-link:443/x")["suspeito"])
     def test_vazio(self):
         self.assertEqual(main([""]), 2)
     def test_saida(self):

@@ -1,6 +1,6 @@
 # Confere Link
 
-[![Confere Link: spot the fake letter before you click](guia/assets/banner-en.jpg)](https://inematds.github.io/confere-link/guia/en/)
+[![Confere Link: spot the fake letter before you click](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-confere-link/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -16,9 +16,9 @@ The kit runs on your computer without internet access or an API. All you need is
 
 ## 📖 User guide
 
-Full guide (landing page and step-by-step instructions in plain language): **https://inematds.github.io/confere-link/guia/en/**
+Full guide (landing page and step-by-step instructions in plain language): **https://linnoff88-dev.github.io/arckhe-confere-link/guia/en/**
 
-[Check a link in the guide](https://inematds.github.io/confere-link/guia/en/#verificar). Paste an address to check for signs of a homograph. The browser checks it without opening or transmitting the address.
+[Check a link in the guide](https://linnoff88-dev.github.io/arckhe-confere-link/guia/en/#verificar). Paste an address to check for signs of a homograph. The browser checks it without opening or transmitting the address.
 
 - Beginner’s checklist (3 steps and how to read the result): [CHECKLIST.md](CHECKLIST.md) (in Portuguese)
 - Build it from scratch: [PLAYBOOK.md](PLAYBOOK.md) (in Portuguese)
@@ -28,7 +28,7 @@ Full guide (landing page and step-by-step instructions in plain language): **htt
 Open Claude Code or Codex in one of your folders and paste this:
 
 ```text
-Read the repository at https://github.com/inematds/confere-link (the README, CHECKLIST.md, and confere_link.py). Explain in plain language what it checks and what it doesn’t check. Don’t install or change anything until I say yes. Once I say yes, download the kit into one of my folders, run the tests, and show me that they passed. Then, whenever I paste an address, run Confere Link without opening the link. Explain the result (SUSPEITO, Atenção, or OK) and what I should do. If I have a system that accepts addresses or links (a signup form, for example), look at my project and tell me where to add the check to reject suspicious addresses. Don’t change anything until I say yes.
+Read the repository at https://github.com/linnoff88-dev/arckhe-confere-link (the README, CHECKLIST.md, and confere_link.py). Explain in plain language what it checks and what it doesn’t check. Don’t install or change anything until I say yes. Once I say yes, download the kit into one of my folders, run the tests, and show me that they passed. Then, whenever I paste an address, run Confere Link without opening the link. Explain the result (SUSPEITO, Atenção, or OK) and what I should do. If I have a system that accepts addresses or links (a signup form, for example), look at my project and tell me where to add the check to reject suspicious addresses. Don’t change anything until I say yes.
 Respond in English.
 ```
 
@@ -52,7 +52,7 @@ Respond in English.
 ### Download
 
 ```bash
-git clone https://github.com/inematds/confere-link.git
+git clone https://github.com/linnoff88-dev/arckhe-confere-link.git
 cd confere-link
 ```
 
@@ -134,7 +134,7 @@ and no scheme, empty input (exit code 2), and exit codes 0 and 1.
 | # | Step | Command | Who |
 |---|---|---|---|
 | 1 | Ask the AI to read and explain the kit (changes require your approval) | Paste the prompt from “Get started without coding” | 🧠 |
-| 2 | Download the kit | `git clone https://github.com/inematds/confere-link.git` | ⚙️ |
+| 2 | Download the kit | `git clone https://github.com/linnoff88-dev/arckhe-confere-link.git` | ⚙️ |
 | 3 | Run the tests | `python3 -m pytest -q tests` | ⚙️ |
 | 4 | Check an address you received | `python3 confere_link.py "<endereço>"` | ⚙️ |
 | 5 | Act on the result (`SUSPEITO`: don’t visit the site, `Atenção`: double-check the address, `OK`: follow the checklist) | Read the output or `CHECKLIST.md` (in Portuguese) | 🧠 |
@@ -149,4 +149,4 @@ and no scheme, empty input (exit code 2), and exit codes 0 and 1.
 
 This defensive kit shows you the fake letter without generating or suggesting fake addresses.
 
-**INEMA.CLUB** · https://inema.club
+**ARCKHÉ AI** · https://linnoff88-dev.github.io/arckhe-confere-link

@@ -1,6 +1,6 @@
 # Confere Link
 
-[![Confere Link: detecta la letra falsa antes de hacer clic](guia/assets/banner-es.jpg)](https://inematds.github.io/confere-link/guia/es/)
+[![Confere Link: detecta la letra falsa antes de hacer clic](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-confere-link/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -16,9 +16,9 @@ El kit funciona en tu computadora, sin internet y sin API. Solo necesitas Python
 
 ## 📖 Guía de uso
 
-Guía completa (página de presentación y paso a paso, sin tecnicismos): **https://inematds.github.io/confere-link/guia/es/**
+Guía completa (página de presentación y paso a paso, sin tecnicismos): **https://linnoff88-dev.github.io/arckhe-confere-link/guia/es/**
 
-[Comprobar un enlace en la guía](https://inematds.github.io/confere-link/guia/es/#verificar). Pega una dirección para buscar indicios de homógrafos. El navegador la comprueba sin abrir ni enviar la dirección.
+[Comprobar un enlace en la guía](https://linnoff88-dev.github.io/arckhe-confere-link/guia/es/#verificar). Pega una dirección para buscar indicios de homógrafos. El navegador la comprueba sin abrir ni enviar la dirección.
 
 - Lista de verificación para principiantes (3 pasos y cómo leer el resultado): [CHECKLIST.md](CHECKLIST.md) (en portugués)
 - Cómo crear el verificador desde cero: [PLAYBOOK.md](PLAYBOOK.md) (en portugués)
@@ -28,7 +28,7 @@ Guía completa (página de presentación y paso a paso, sin tecnicismos): **http
 Abre Claude Code o Codex en una carpeta tuya y pega lo siguiente:
 
 ```text
-Lee el repositorio https://github.com/inematds/confere-link (el README, el CHECKLIST.md y el confere_link.py). Explícame con palabras sencillas qué comprueba y qué no comprueba. No instales ni cambies nada hasta que te dé permiso. Cuando te diga que sí, descarga el kit en una carpeta mía, ejecuta las pruebas y muéstrame que pasaron. Después, cada vez que pegue una dirección, ejecuta Confere Link sin abrir el enlace. Explícame qué significa la respuesta (SUSPEITO, Atenção u OK) y qué debo hacer. Si tengo un sistema que recibe direcciones o enlaces, como un formulario de registro, revisa mi proyecto y dime dónde agregarías la verificación para rechazar la dirección sospechosa. No cambies nada hasta que te dé permiso.
+Lee el repositorio https://github.com/linnoff88-dev/arckhe-confere-link (el README, el CHECKLIST.md y el confere_link.py). Explícame con palabras sencillas qué comprueba y qué no comprueba. No instales ni cambies nada hasta que te dé permiso. Cuando te diga que sí, descarga el kit en una carpeta mía, ejecuta las pruebas y muéstrame que pasaron. Después, cada vez que pegue una dirección, ejecuta Confere Link sin abrir el enlace. Explícame qué significa la respuesta (SUSPEITO, Atenção u OK) y qué debo hacer. Si tengo un sistema que recibe direcciones o enlaces, como un formulario de registro, revisa mi proyecto y dime dónde agregarías la verificación para rechazar la dirección sospechosa. No cambies nada hasta que te dé permiso.
 Responde en español.
 ```
 
@@ -52,7 +52,7 @@ Responde en español.
 ### Descargar
 
 ```bash
-git clone https://github.com/inematds/confere-link.git
+git clone https://github.com/linnoff88-dev/arckhe-confere-link.git
 cd confere-link
 ```
 
@@ -134,7 +134,7 @@ Quién interviene: 🧠 tú en una sesión con la IA · ⚙️ script · 🤖 `c
 | # | Paso | Comando | Quién |
 |---|---|---|---|
 | 1 | Pide a la IA que lea el kit y te lo explique (no cambia nada sin tu permiso). | Pega el pedido de «Para empezar sin programar». | 🧠 |
-| 2 | Descarga el kit. | `git clone https://github.com/inematds/confere-link.git` | ⚙️ |
+| 2 | Descarga el kit. | `git clone https://github.com/linnoff88-dev/arckhe-confere-link.git` | ⚙️ |
 | 3 | Ejecuta las pruebas. | `python3 -m pytest -q tests` | ⚙️ |
 | 4 | Verifica una dirección que recibiste. | `python3 confere_link.py "<endereço>"` | ⚙️ |
 | 5 | Decide según el resultado (SUSPEITO: no entres. Atenção: revisa la dirección. OK: sigue la lista de verificación). | Lee la salida o consulta `CHECKLIST.md`. | 🧠 |
@@ -149,4 +149,4 @@ Quién interviene: 🧠 tú en una sesión con la IA · ⚙️ script · 🤖 `c
 
 Este kit defensivo te muestra la letra falsa. No genera ni sugiere direcciones falsas.
 
-**INEMA.CLUB** · https://inema.club
+**ARCKHÉ AI** · https://linnoff88-dev.github.io/arckhe-confere-link

@@ -1,6 +1,6 @@
 # Confere Link
 
-[![Confere Link: veja a letra falsa antes de clicar](guia/assets/banner.jpg)](https://inematds.github.io/confere-link/guia/)
+[![Confere Link: veja a letra falsa antes de clicar](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-confere-link/guia/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -16,9 +16,9 @@ a mistura de alfabetos. O kit roda no seu computador, sem internet e sem API; pr
 
 ## 📖 Guia de uso
 
-Guia completo (landing + passo a passo, sem nada técnico): **https://inematds.github.io/confere-link/guia/**
+Guia completo (landing + passo a passo, sem nada técnico): **https://linnoff88-dev.github.io/arckhe-confere-link/guia/**
 
-[Conferir um link no guia](https://inematds.github.io/confere-link/guia/#verificar). Cole o endereço para procurar sinais de homógrafo. A análise ocorre no navegador, sem abrir nem enviar o endereço.
+[Conferir um link no guia](https://linnoff88-dev.github.io/arckhe-confere-link/guia/#verificar). Cole o endereço para procurar sinais de homógrafo. A análise ocorre no navegador, sem abrir nem enviar o endereço.
 
 - Checklist para leigo (3 passos + como ler o resultado): [CHECKLIST.md](CHECKLIST.md)
 - Construir do zero: [PLAYBOOK.md](PLAYBOOK.md)
@@ -28,7 +28,7 @@ Guia completo (landing + passo a passo, sem nada técnico): **https://inematds.g
 Abra o Claude Code ou o Codex numa pasta sua e cole:
 
 ```text
-Leia o repositório https://github.com/inematds/confere-link (o README, o CHECKLIST.md e o confere_link.py). Me explique em linguagem simples o que ele confere e o que ele não confere. Não instale nem mude nada antes do meu sim. Com o meu sim: baixe o kit numa pasta minha, rode os testes e me mostre que passaram. Depois, cada vez que eu colar um endereço, rode o Confere Link sem abrir o link e me explique a resposta (SUSPEITO, Atenção ou OK) e o que eu devo fazer. Se eu tiver um sistema que recebe endereços ou links (um cadastro, por exemplo), olhe o meu projeto e me diga onde a checagem entraria para recusar o endereço suspeito, sem mudar nada antes do meu sim.
+Leia o repositório https://github.com/linnoff88-dev/arckhe-confere-link (o README, o CHECKLIST.md e o confere_link.py). Me explique em linguagem simples o que ele confere e o que ele não confere. Não instale nem mude nada antes do meu sim. Com o meu sim: baixe o kit numa pasta minha, rode os testes e me mostre que passaram. Depois, cada vez que eu colar um endereço, rode o Confere Link sem abrir o link e me explique a resposta (SUSPEITO, Atenção ou OK) e o que eu devo fazer. Se eu tiver um sistema que recebe endereços ou links (um cadastro, por exemplo), olhe o meu projeto e me diga onde a checagem entraria para recusar o endereço suspeito, sem mudar nada antes do meu sim.
 ```
 
 ## O que ele não faz
@@ -51,7 +51,7 @@ Leia o repositório https://github.com/inematds/confere-link (o README, o CHECKL
 ### Baixar
 
 ```bash
-git clone https://github.com/inematds/confere-link.git
+git clone https://github.com/linnoff88-dev/arckhe-confere-link.git
 cd confere-link
 ```
 
@@ -133,7 +133,7 @@ Quem faz: 🧠 você numa sessão com a IA · ⚙️ script · 🤖 `claude -p` 
 | # | Passo | Comando | Quem |
 |---|---|---|---|
 | 1 | Pedir à IA que leia o kit e explique (não muda nada sem o seu sim) | colar o pedido de "Para começar sem programar" | 🧠 |
-| 2 | Baixar o kit | `git clone https://github.com/inematds/confere-link.git` | ⚙️ |
+| 2 | Baixar o kit | `git clone https://github.com/linnoff88-dev/arckhe-confere-link.git` | ⚙️ |
 | 3 | Rodar os testes | `python3 -m pytest -q tests` | ⚙️ |
 | 4 | Conferir um endereço que chegou | `python3 confere_link.py "<endereço>"` | ⚙️ |
 | 5 | Decidir pelo resultado (SUSPEITO: não entrar; Atenção: conferir; OK: seguir o checklist) | ler a saída / `CHECKLIST.md` | 🧠 |
@@ -148,4 +148,4 @@ Quem faz: 🧠 você numa sessão com a IA · ⚙️ script · 🤖 `claude -p` 
 
 Kit defensivo: ele mostra a letra falsa; não gera nem sugere endereços falsos.
 
-**INEMA.CLUB** · https://inema.club
+**ARCKHÉ AI** · https://linnoff88-dev.github.io/arckhe-confere-link

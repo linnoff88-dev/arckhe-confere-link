@@ -37,4 +37,4 @@ Seu olho vê igual; o computador vê outro endereço.
 - Não consulta lista de sites de golpe e não diz se um site é confiável.
 - A lista de letras parecidas é curta (as mais usadas do alfabeto russo e do grego). A mistura de alfabetos ele avisa sempre.
 
-Kit grátis: https://github.com/inematds/confere-link · guia: https://inematds.github.io/confere-link/guia/ · https://inema.club
+Kit grátis: https://github.com/linnoff88-dev/arckhe-confere-link · guia: https://linnoff88-dev.github.io/arckhe-confere-link/guia/ · https://linnoff88-dev.github.io/arckhe-confere-link
